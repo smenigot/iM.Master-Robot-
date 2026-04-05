@@ -1,4 +1,4 @@
-# iM.Master Robot: package diffusable
+# iM.Master Robot: package
 
 Ce dossier contient une version diffusable et autonome du projet, séparée en
 deux approches :
@@ -63,14 +63,6 @@ Consultez `python/README.md`.
 ### ESPHome
 
 Consultez `esphome/README.md`.
-
-## Ce qui n'est pas diffusé ici
-
-- aucun secret Wi-Fi réel
-- aucun artefact de build
-- aucun cache `.esphome`
-- aucun environnement virtuel
-- aucun toolchain PlatformIO/ESP-IDF préinstallé
 
 ## Recommandation pratique
 
