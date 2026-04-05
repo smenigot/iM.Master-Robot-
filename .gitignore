@@ -1,0 +1,10 @@
+.DS_Store
+*.pyc
+__pycache__/
+.venv/
+
+python/.im_master_controller_id
+esphome/examples/.esphome/
+esphome/examples/build/
+esphome/examples/managed_components/
+esphome/examples/secrets.yaml

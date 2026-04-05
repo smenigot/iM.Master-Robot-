@@ -1,0 +1,113 @@
+esphome:
+  name: im-master-robot
+  friendly_name: iM.Master Robot
+  platformio_options:
+    extra_scripts:
+      - pre:../../../fix_espidf_local_framework_paths.py
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+
+ota:
+  - platform: esphome
+    password: "change-me-ota-password"
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+external_components:
+  - source:
+      type: local
+      path: ../components
+
+esp32_ble:
+  id: ble_hub
+  enable_on_boot: true
+
+esp32_ble_tracker:
+  id: ble_tracker
+  scan_parameters:
+    continuous: true
+    active: false
+
+im_master_robot:
+  id: robot
+  ble_id: ble_hub
+  ble_tracker_id: ble_tracker
+  controller_id: [0x12, 0x34, 0x56]
+  search_types: [0x99, 0x98]
+  protocol: 99live
+  auto_discover: true
+  keep_alive: true
+  drive_duration: 800ms
+  stop_hold_time: 500ms
+  continuous_timeout: 5s
+  discovery_timeout: 15s
+  # Remplacez controller_id, api.encryption.key et ota.password avant diffusion réelle.
+  # robot_id: [0x20, 0x00, 0x04]
+  # control_type: 0x99
+
+button:
+  - platform: im_master_robot
+    name: Robot Discover
+    im_master_robot_id: robot
+    action: discover
+
+  - platform: im_master_robot
+    name: Robot Pulse Forward
+    im_master_robot_id: robot
+    action: forward
+    duration: 800ms
+
+  - platform: im_master_robot
+    name: Robot Pulse Backward
+    im_master_robot_id: robot
+    action: backward
+    duration: 800ms
+
+  - platform: im_master_robot
+    name: Robot Pulse Left
+    im_master_robot_id: robot
+    action: left
+    duration: 500ms
+
+  - platform: im_master_robot
+    name: Robot Pulse Right
+    im_master_robot_id: robot
+    action: right
+    duration: 500ms
+
+  - platform: im_master_robot
+    name: Robot Stop
+    im_master_robot_id: robot
+    action: stop
+
+switch:
+  - platform: im_master_robot
+    name: Robot Hold Forward
+    im_master_robot_id: robot
+    action: forward
+
+  - platform: im_master_robot
+    name: Robot Hold Backward
+    im_master_robot_id: robot
+    action: backward
+
+  - platform: im_master_robot
+    name: Robot Hold Left
+    im_master_robot_id: robot
+    action: left
+
+  - platform: im_master_robot
+    name: Robot Hold Right
+    im_master_robot_id: robot
+    action: right
